@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.16)
+project(otpapi CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+find_package(OpenSSL REQUIRED)
+find_package(PostgreSQL REQUIRED)
+find_package(Threads REQUIRED)
+
+add_executable(otpapi src/main.cpp third_party/qrcodegen.cpp)
+target_include_directories(otpapi PRIVATE third_party ${PostgreSQL_INCLUDE_DIRS})
+target_compile_definitions(otpapi PRIVATE CPPHTTPLIB_OPENSSL_SUPPORT)
+target_compile_options(otpapi PRIVATE -Wall -Wextra)
+target_link_libraries(otpapi PRIVATE OpenSSL::SSL OpenSSL::Crypto ${PostgreSQL_LIBRARIES} Threads::Threads)
